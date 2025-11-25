@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello - انضم لينا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: -250px;
+            right: -250px;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            bottom: -200px;
+            left: -200px;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(100px, -100px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-100px, 100px) rotate(240deg);
+            }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            letter-spacing: 3px;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: brightness(1) drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+            }
+            50% {
+                filter: brightness(1.3) drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+            }
+        }
+
+        .logo-subtitle {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5),
+                        inset 0 0 40px rgba(255, 255, 255, 0.05);
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .card-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 12px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .card-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            z-index: 2;
+            filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5));
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 18px 16px 55px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        input::placeholder, select option {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        select {
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+        }
+
+        select option {
+            background: #302b63;
+            color: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 25px rgba(102, 126, 234, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .gender-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .gender-option input[type="radio"] {
+            display: none;
+        }
+
+        .gender-label {
+            display: block;
+            padding: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 700;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .gender-option input[type="radio"]:checked + .gender-label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            animation: gradientShift 3s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.8);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 16px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            text-align: center;
+            font-weight: 700;
+            display: none;
+            animation: shake 0.6s;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .code-display {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            display: none;
+        }
+
+        .code-display.show {
+            display: block;
+            animation: zoomIn 0.5s;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .code-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .code-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 8px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            font-family: 'Courier New', monospace;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .code-input-wrapper {
+            margin-top: 25px;
+        }
+
+        .code-input {
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 5px;
+            font-weight: 900;
+            font-family: 'Courier New', monospace;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            animation: bounceIn 0.8s;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 120px;
+            margin-bottom: 25px;
+            animation: rotate 2s infinite linear;
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .success-title {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 18px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .success-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .extra-instructions {
+            margin-top: 18px;
+            background: rgba(255,255,255,0.06);
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.95);
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .form-row, .gender-group {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 56px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .code-value {
+                font-size: 36px;
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo">Hello</div>
+            <div class="logo-subtitle">✨ مستقبلك يبدأ هنا ✨</div>
+        </div>
+
+        <div class="card">
+            <div id="formSection">
+                <h2 class="card-title" id="cardTitle">🚀 انضم للعائلة</h2>
+                <p class="card-subtitle" id="cardSubtitle">سجل الآن وابدأ رحلتك معنا</p>
+
+                <div class="error-message" id="errorMessage">
+                    ⚠️ البيانات غير صحيحة! حاول مرة أخرى
+                </div>
+
+                <div class="code-display" id="codeDisplay">
+                    <div class="code-label">🔐 كود التأكيد الخاص بك</div>
+                    <div class="code-value" id="codeValue">000000</div>
+                    <div class="code-label" style="margin-top: 15px; font-size: 12px;">احفظ هذا الكود - سيُطلب منك إدخاله</div>
+                </div>
+
+                <form id="signupForm">
+                    <div id="registrationFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="firstName" placeholder="الاسم الأول">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="lastName" placeholder="اسم العائلة">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="email" placeholder="البريد الإلكتروني">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="phone" placeholder="رقم الهاتف">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌍</span>
+                                <select id="country">
+                                    <option value="">اختر الدولة</option>
+                                    <option value="مصر">مصر 🇪🇬</option>
+                                    <option value="السعودية">السعودية 🇸🇦</option>
+                                    <option value="الإمارات">الإمارات 🇦🇪</option>
+                                    <option value="الكويت">الكويت 🇰🇼</option>
+                                    <option value="قطر">قطر 🇶🇦</option>
+                                    <option value="البحرين">البحرين 🇧🇭</option>
+                                    <option value="عمان">عمان 🇴🇲</option>
+                                    <option value="الأردن">الأردن 🇯🇴</option>
+                                    <option value="لبنان">لبنان 🇱🇧</option>
+                                    <option value="فلسطين">فلسطين 🇵🇸</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="gender-group">
+                            <div class="gender-option">
+                                <input type="radio" id="male" name="gender" value="ذكر">
+                                <label for="male" class="gender-label">👨 ذكر</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="female" name="gender" value="أنثى">
+                                <label for="female" class="gender-label">👩 أنثى</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="confirmationFields" class="hidden">
+                        <div class="code-input-wrapper">
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🔐</span>
+                                    <input type="text" id="codeInput" class="code-input" placeholder="أدخل الكود" maxlength="6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="confirmEmail" placeholder="أكد البريد الإلكتروني">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="confirmPhone" placeholder="أكد رقم الهاتف">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="confirmPassword" placeholder="أكد كلمة المرور">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="submit-btn" id="submitBtn">
+                        <span id="btnText">🚀 انطلق الآن</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="successSection" class="success-screen">
+                <div class="success-icon">🎉</div>
+                <h2 class="success-title">تم التسجيل بنجاح!</h2>
+                <p class="success-text" id="defaultSuccessText">سيتم التواصل معك عبر الايميل وارسال الكود من 5 ل 15 دقيقه</p>
+
+                <!-- المكان اللي هنعرض فيه الرسالة الإضافية اللي طلبتها -->
+                <div id="finalInstruction" class="extra-instructions hidden" aria-live="polite">
+                    يرجي ارسال الكود السابق الخاص بك للايميل التالي لاستلام الكود السري للشات:
+                    <br><a href="mailto:gharibs.business@gmail.com" id="supportEmail" style="color: #fff; text-decoration: underline; font-weight: 900;">gharibs.business@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const errorMessage = document.getElementById('errorMessage');
+        const cardTitle = document.getElementById('cardTitle');
+        const cardSubtitle = document.getElementById('cardSubtitle');
+        const registrationFields = document.getElementById('registrationFields');
+        const confirmationFields = document.getElementById('confirmationFields');
+        const codeDisplay = document.getElementById('codeDisplay');
+        const codeValue = document.getElementById('codeValue');
+        const formSection = document.getElementById('formSection');
+        const successSection = document.getElementById('successSection');
+        const finalInstruction = document.getElementById('finalInstruction');
+        const supportEmailLink = document.getElementById('supportEmail');
+
+        // غير الرابط هنا للبريد اللي انت عايزه لو محتاج
+        supportEmailLink.href = 'gharibs.business@gmail.com';
+        supportEmailLink.textContent = 'gharibs.business@gmail.com';
+
+        const webhookUrl = 'https://flow.sokt.io/func/scrihwzhSPC3';
+        
+        let isConfirmation = false;
+        let savedFormData = null;
+        let generatedCode = '';
+
+        function generateCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        submitBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            if (!isConfirmation) {
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const password = document.getElementById('password').value;
+                const country = document.getElementById('country').value;
+                const gender = document.querySelector('input[name="gender"]:checked');
+
+                if (!firstName || !lastName || !email || !phone || !password || !country || !gender) {
+                    errorMessage.textContent = '⚠️ يرجى ملء جميع الحقول';
+                    errorMessage.classList.add('show');
+                    setTimeout(() => errorMessage.classList.remove('show'), 3000);
+                    return;
+                }
+
+                if (password.length < 6) {
+                    errorMessage.textContent = '⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                    errorMessage.classList.add('show');
+                    setTimeout(() => errorMessage.classList.remove('show'), 3000);
+                    return;
+                }
+
+                generatedCode = generateCode();
+                
+                savedFormData = {
+                    firstName, lastName,
+                    fullName: `${firstName} ${lastName}`,
+                    email, phone, password, country,
+                    gender: gender.value,
+                    verificationCode: generatedCode,
+                    registrationDate: new Date().toISOString(),
+                    timestamp: Date.now()
+                };
+
+                registrationFields.classList.add('hidden');
+                confirmationFields.classList.remove('hidden');
+                codeDisplay.classList.add('show');
+                codeValue.textContent = generatedCode;
+                errorMessage.classList.remove('show');
+
+                cardTitle.textContent = '🔐 تأكيد التسجيل';
+                cardSubtitle.textContent = 'أدخل الكود والبيانات للتأكيد';
+                btnText.textContent = '✔️ تأكيد';
+                
+                isConfirmation = true;
+                window.scrollTo(0, 0);
+                
+            } else {
+                const codeInput = document.getElementById('codeInput').value.trim();
+                const confirmEmail = document.getElementById('confirmEmail').value.trim();
+                const confirmPhone = document.getElementById('confirmPhone').value.trim();
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!codeInput || !confirmEmail || !confirmPhone || !confirmPassword) {
+                    errorMessage.textContent = '⚠️ يرجى ملء جميع الحقول';
+                    errorMessage.classList.add('show');
+                    setTimeout(() => errorMessage.classList.remove('show'), 3000);
+                    return;
+                }
+
+                if (codeInput !== generatedCode) {
+                    errorMessage.textContent = '❌ كود التأكيد غير صحيح!';
+                    errorMessage.classList.add('show');
+                    setTimeout(() => errorMessage.classList.remove('show'), 3000);
+                    return;
+                }
+
+                if (confirmEmail === savedFormData.email && 
+                    confirmPhone === savedFormData.phone && 
+                    confirmPassword === savedFormData.password) {
+                    
+                    submitBtn.disabled = true;
+                    btnText.textContent = '⏳ جارٍ التسجيل...';
+
+                    try {
+                        const response = await fetch(webhookUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(savedFormData)
+                        });
+
+                        if (response.ok) {
+                            // هنا نعرض الـ success screen
+                            formSection.classList.add('hidden');
+                            successSection.classList.add('show');
+
+                            // **الجزء المطلوب**: بعد التأكيد نعرض الرسالة الإضافية اللي طلبتها
+                            // (تظهر الديف وتبقى واضحة للمستخدم)
+                            finalInstruction.classList.remove('hidden');
+
+                            // لو تحب نقدر نعطل ظهور النص الافتراضي:
+                            document.getElementById('defaultSuccessText').textContent = 'تم إرسال الطلب! تابع تعليمات الاستلام بالأسفل.';
+                            
+                        } else {
+                            errorMessage.textContent = '❌ حدث خطأ! حاول مرة أخرى';
+                            errorMessage.classList.add('show');
+                            submitBtn.disabled = false;
+                            btnText.textContent = '✔️ تأكيد';
+                        }
+                    } catch (error) {
+                        errorMessage.textContent = '❌ خطأ في الاتصال!';
+                        errorMessage.classList.add('show');
+                        submitBtn.disabled = false;
+                        btnText.textContent = '✔️ تأكيد';
+                    }
+                } else {
+                    errorMessage.textContent = '⚠️ البيانات غير صحيحة!';
+                    errorMessage.classList.add('show');
+                    
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2500);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
